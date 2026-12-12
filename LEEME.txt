@@ -1,0 +1,95 @@
+﻿PAR_Aurora v3.2 - Pantalla de radar de precision estilo GCA-2000 para IVAO Aurora
+===============================================================================
+
+CONTENIDO
+  PAR_Aurora.exe       El programa (pantalla PAR/ASR/Comb).
+  Captura_Aurora.exe   Herramienta para grabar lo que responde Aurora (solo si hay algun problema).
+  pistas_ejemplo.par   Ejemplo de archivo de pistas. NO sobrescribe tu pistas.par actual.
+  LEEME.txt            Este archivo.
+
+Guarda PAR_Aurora.exe en la misma carpeta donde ya tienes tu pistas.par.
+Si no existe pistas.par, el programa crea uno de ejemplo.
+
+CAMBIOS IMPORTANTES RESPECTO A LA VERSION ANTERIOR
+  - "toma_ft" se ha sustituido por "toma_m" (metros del umbral a la zona de toma, por defecto 400).
+    Las lineas antiguas "toma_ft" se ignoran sin error. Puedes cambiarlo en APCH Settings.
+  - El 0 de distancia es ahora la zona de toma (touchdown). Los dos lobulos cian son el umbral.
+  - El radar coverage (lineas moradas) parte del final de pista.
+  - "intervalo_ms" admite desde 100 ms. Aurora solo refresca las posiciones a su propio ritmo
+    (en tu captura, cada unos 4 s), asi que bajarlo mucho no siempre se nota.
+
+1) ACTIVAR LA CONEXION EN AURORA (una sola vez)
+   En Aurora: PVD > Settings (o F7 > Other) > "3rd Party Software Access" = YES
+
+2) TECLADO
+   TAB / Shift+TAB cambiar de pista     + / - o rueda del raton: alcance
+   T historico       Q referencia de altitud QNH / 1013       F11 pantalla completa (Esc sale)
+
+3) BOTONES QUE FUNCIONAN
+   Select Runway, Radar Mode (PAR / ASR / Comb), Range Scale (< y > tambien).
+     En ASR las escalas son 3, 5, 10, 15, 20 y 30 NM.
+   Radar Controls:
+     APCH Settings  Ventana para editar pistas.par (mas abajo, el detalle de cada campo): desplegable de pista, boton New para crear
+                    una nueva, y una celda por campo. Enter guarda, Esc cancela, Tab cambia de
+                    campo, Ctrl+V pega. Los cambios se escriben en el archivo.
+     Mode C         En modo ASR muestra la altitud Mode C en las etiquetas (A045 = 4500 ft).
+     Altim          Alterna hPa / inHg.
+     Wind           Alterna viento normal / componentes (HW o TW, CW).
+     Glide Slope    Clic izquierdo +0.1 grados, clic derecho -0.1.
+     Decsn Hgt      Clic izquierdo +10 ft, clic derecho -10 (por pista).
+   Display Controls:
+     Hist, Radar Cover, Az Scale, El Scale, Clear Hist.
+     # of Hist      Ventana para fijar los puntos de historico (1 a 10).
+     Lead Dir       Ventana: distancia, angulo y lado (Off / Left / Right / Both). Dibuja una linea
+                    naranja en la vista horizontal.
+     Color Legend   Ventana con la leyenda de colores.
+     Record         Graba la pantalla del programa (REC arriba a la derecha) con el audio de las
+                    alertas. Al pulsarlo otra vez pide donde guardar y crea dos mp4: tiempo real y
+                    x2 (_x2; en ese los avisos suenan a velocidad normal, en su momento x2). Si no se puede abrir el dialogo, se guardan
+                    en la carpeta "grabaciones" junto al .exe.
+     Wx             Tachado: no funciona.
+   Main Controls:
+     WHI Tgt Exchange   Cambia el blanco WHI (punto algo mas grande); se pone verde unos segundos.
+     Display Control / Radar Control / Runway Select   Muestran u ocultan esos paneles
+                    (amarillo = visible).
+     Clear Alerts   Borra las ventanas de alerta.
+     Status         Muestra "Status OK. Connected to Aurora" o el error.
+   Los demas botones no hacen nada de momento.
+
+   APCH Settings - campos:
+     Name, ICAO, Thr Lat/Lon (umbral), Opp Lat/Lon (umbral opuesto: define rumbo y longitud),
+     True Crs / Mag Crs (rumbo, solo si no hay Opp), Mag Var, Elev ft, GS deg (senda),
+     TDZ m (metros del umbral a la zona de toma = el 0 de las escalas), Rwy Len ft,
+     Range NM (alcance inicial), Az Half, El Max, El Min (cobertura del radar),
+     DH ft (altura de decision), Min Base Alt (altitud de interceptacion de la senda, en ft;
+     la senda de seguridad GS-0.5 deja de subir a esa altitud y sigue horizontal; vacio = desactivada),
+     QNH man (QNH fijo).
+     From Sectorfile: usa las pistas de los .isc de Aurora (por defecto C:\Aurora\SectorFiles; se
+     cambia con carpeta_sectorfile en [GENERAL]). Escribe para filtrar el desplegable (p. ej. LEMD),
+     rueda del raton para desplazarte, Enter elige la primera. Los cambios hechos en ese modo solo
+     valen para la sesion; New guarda la pista en pistas.par. Pulsalo otra vez para volver al .par.
+     El programa sigue las lineas F;archivo de [AIRPORT]/[RUNWAY] del .isc (ruta relativa a la carpeta
+     de sectorfiles, a la carpeta del sector indicada en [INFO] o a Aurora). Si no encuentra pistas,
+     crea sectorfile_log.txt junto a pistas.par con lo que ha leido: enviamelo.
+
+4) ETIQUETAS
+   PAR: solo tamano S / M / L (estela H = L, M = M, L = S).
+   En ASR las marcas de distancia salen cada milla hasta 10 NM (con su altitud recomendada).
+   En ASR con Mode C se anade una linea con la altitud.
+   Las marcas de media milla son mas pequenas que las de milla.
+   Comb y ASR: indicativo + estela. Segunda linea: velocidad y millas. Tercera: desviacion
+   vertical (arriba) u horizontal (abajo, + = derecha) en pies.
+
+5) ALERTAS Y SONIDOS
+   - Por debajo de la senda de seguridad (GS - 0.5) antes de la DH: punto rojo y aviso-bajo, una
+     sola vez por avion (se rearma si sube por encima y vuelve a bajar). No se aplica en ASR.
+   - Blanco WHI mas de 250 ft por debajo de la senda: 250.
+   - Hay avion y el rango reducido deja la pantalla sin aviones: range + "Aircraft out of range".
+   - Rango demasiado grande (20 NM con blanco a menos de 10; 15 con menos de 7.5; 10 con menos
+     de 3.5): "Reduce radar range".
+   - Conexion / desconexion con Aurora: connection / no_connection.
+
+6) SI ALGO FALLA
+   Se crea par_aurora_log.txt junto al .exe: enviamelo.
+   Si SmartScreen avisa de "editor desconocido", es normal (sin firma): "Mas informacion" >
+   "Ejecutar de todas formas".
