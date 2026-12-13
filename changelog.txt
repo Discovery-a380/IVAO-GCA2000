@@ -3,6 +3,25 @@ PAR_Aurora - CHANGELOG
 Legend: [Added] new feature, [Changed] modified behaviour, [Removed] feature removed, [Fixed] bug fix.
 Note: v1 and v2 entries are summarised from the project notes and may be less detailed.
 
+v4.1
+----
+[Changed] AzAnt Elev and ElAnt Azim are now crossed out like Wx, STC, Obs and Sel DBFld (not functional).
+
+v4
+----
+[Added]   PPI Mode: plan view centred on the radar (magnetic north up) with range rings every 10 NM up to 60 (scales 10-60 NM), runway, extended runway axis, PAR coverage with its centre line, Lead Dir, history and aircraft.
+[Added]   PPI target selection: click a target to mark it green; a box at the top shows BULLSEYE magnetic bearing and distance from the radar, plus altitude and ground speed. A line joins the radar and the selected target.
+[Added]   ACID Entry (PAR only): click a target and type an ID (up to 8 characters); the manual ID is shown in yellow in the label. Empty entry clears it.
+[Added]   Radar sensor specifications. PAR: 20 NM, 50 plots/scan in azimuth, 22 plots/scan in elevation, velocity 40-250 kt. ASR: 30 NM, 360 deg, up to 8000 ft, 1 s update, 250 plots/scan, velocity 40-400 kt. SSR (PPI): 60 NM, 360 deg, up to 20000 ft, elevation 0.5-40 deg, 5 s update, 250 plots/scan (transponder assumed on: Aurora does not provide it). PSR (PPI): up to 20 NM, elevation 1.5-20 deg, up to 2400 m.
+[Added]   Radar site: the radar is at mid-runway with a fixed lateral offset of 100-300 m (left or right) derived from the runway coordinates and course: always the same for one runway, different between runways.
+[Added]   Horizontal view: purple radar centre line and a pink rectangle at the radar position (visible only when the scale allows it). The view stays centred on the orange runway axis.
+[Changed] Radar coverage origin moved from the opposite threshold to the radar site (mid-runway); elevation and azimuth coverage lines, PAR range and PPI centre use it.
+[Changed] ASR mode no longer uses the PAR azimuth wedge: it uses the ASR coverage (360 deg).
+[Changed] ASR positions refresh every 1 s and PPI positions every 5 s (sample and hold).
+[Changed] Mile marks in the vertical (elevation) view are larger and thicker.
+[Changed] STC, Obs and Sel DBFld are crossed out like Wx. Az Offset is on standby. PPI Mode and ACID Entry are now functional.
+[Fixed]   Radar range alerts no longer appear in PPI Mode.
+
 v3.4
 ----
 [Added]   Annotated screenshot and full user manual (PAR_Aurora_Manual.pdf).
