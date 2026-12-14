@@ -1,0 +1,144 @@
+PAR_Aurora - CHANGELOG
+======================
+Legend: [Added] new feature, [Changed] modified behaviour, [Removed] feature removed, [Fixed] bug fix.
+General summary of each release. Technical details are in changelog-tecnico.txt.
+Note: v1 and v2 entries are summarised and may be less detailed.
+
+v5.5
+----
+[Added]   Recording now produces three video files: normal speed, x2 and x5. Alert sounds keep their normal speed in the fast versions.
+[Added]   Minima button (next to Lead Dir) with a panel to set PAR DH, Base Alt and ASR MDA. Values can be changed with - / + or typed in directly, and are saved with the runway.
+[Added]   ASR: a line marking the MDA is drawn across the runway axis, and the REC ALT at that point shows the MDA value in yellow.
+[Added]   PPI: ground speed is shown in every target label.
+[Added]   Credits text at the bottom right of the window.
+[Added]   The manual is now also available as an editable Word document, and its images are vector graphics.
+[Added]   The annotated capture is also provided as an editable SVG file.
+[Changed] "Min Base Alt" renamed to "Base Alt".
+[Changed] The vertical-view safety line is now drawn 500 ft below Base Alt.
+[Changed] PPI: thicker outer ring, solid runway axis, thin dashed Lead Dir line, degree sign in bearing labels.
+[Changed] ASR: REC ALT values above Base Alt are no longer shown.
+[Changed] ASR: REC ALT values below the MDA and all marks beyond the MDA line are no longer shown; the yellow MDA value no longer overlaps the line.
+[Changed] ASR now shows whole-mile marks only.
+[Changed] APCH Settings: when the opposite threshold coordinates are filled in, the values the program calculates are shown in [brackets] and cannot be edited; clearing those coordinates makes them editable again.
+[Removed] DH, Base Alt and ASR MDA fields removed from APCH Settings (now in Minima).
+[Fixed]   Minima: selecting a value, typing, and using - / + now behave correctly.
+
+v5.3
+----
+[Changed] AC Size echo bars go back to the earlier look, which resembles the real display better. Applies to the WHI window and to the targets in the vertical and horizontal views.
+[Removed] The experimental echo model of v5.2 has been removed.
+[Changed] The manual's annotated capture was updated.
+
+v5.2
+----
+[Added]   PPI: the Mode A code is shown on each target instead of the callsign.
+[Added]   Mode S button (replaces Mode C): in PPI it shows callsign and altitude; in ASR it keeps the altitude line.
+[Added]   SIM button (on/off switch, no function yet).
+[Added]   Echo bars are drawn next to each target in the vertical and horizontal views.
+[Changed] PPI history dots are spaced at a realistic update interval and more history is kept.
+[Changed] Speed filters now work on the speed relative to the radar; PAR labels show it, Comb and ASR show ground speed, PPI shows ground speed.
+[Changed] Default PAR azimuth coverage is now +-15 degrees.
+[Changed] Altim lights up when the altimeter is shown in inHg. Wind renamed to Wind C.
+[Changed] Button layout reorganised in Radar Controls and Display Controls.
+[Changed] MVA lines are drawn as separate open lines; breaks and unknown fixes no longer join lines.
+[Changed] Test traffic and manual screenshots use military callsigns.
+
+v5.1
+----
+[Added]   AC Size echo bars are also drawn next to every target in the vertical and horizontal views.
+[Changed] Echo bars are thicker and closer to the target.
+[Changed] The executable is now named IVAO-GCA2000.exe.
+[Changed] The "Reduce Aurora refresh rate" alert now always requests 0.5 s.
+[Changed] Default update interval is now 0.5 s.
+
+v5
+--
+[Added]   AC Size is now a toggle: the WHI window shows a simulated radar echo of the target whose look depends on the aircraft size. Simulation only.
+[Added]   Aircraft size information built into the program, with a fallback for unknown types.
+[Added]   PPI Mode draws radar minimum vectoring altitudes (MVA) from the sector files.
+[Added]   Pink radar rectangle also in the vertical view when visible.
+[Changed] LEEME.txt renamed to readme.txt.
+[Changed] ASR REC ALT: per-mile altitudes only on scales of 15 NM or less; larger scales show a reduced set.
+[Changed] ASR: REC ALT values too far above Base Alt are hidden.
+[Fixed]   ASR 30 NM: missing marks on the range axis.
+
+v4.1
+----
+[Changed] AzAnt Elev and ElAnt Azim are crossed out like the other non-functional buttons.
+
+v4
+--
+[Added]   PPI Mode: plan view with range rings, runway, extended axis, coverage, Lead Dir, history and aircraft.
+[Added]   PPI target selection: click a target to select it; a box shows bearing, distance, altitude and ground speed from the radar, with a line joining them.
+[Added]   ACID Entry (PAR only): click a target and type an ID to show it in yellow in its label.
+[Added]   Radar sensor characteristics for PAR, ASR, SSR and PSR sources.
+[Added]   The radar is now placed beside the runway at mid-runway, the same for each runway.
+[Added]   Horizontal view: radar centre line and pink radar rectangle when the scale allows it.
+[Changed] Radar coverage now starts at the radar position.
+[Changed] ASR mode uses its own 360 degree coverage.
+[Changed] ASR and PPI refresh at their own update rates.
+[Changed] Mile marks in the vertical view are larger and thicker.
+[Changed] STC, Obs and Sel DBFld are crossed out. Az Offset is on standby. PPI Mode and ACID Entry are functional.
+[Fixed]   Radar range alerts no longer appear in PPI Mode.
+
+v3.4
+----
+[Added]   Annotated screenshot and full user manual (PDF).
+[Added]   The readme now points to the manual.
+[Changed] The runway file shipped with the program is now named pistas.par.
+[Changed] Aircraft size letter S/M/L replaces the wake letter in Comb and ASR labels.
+[Changed] Mode C altitude row is now 3 digits in hundreds of feet.
+
+v3.3
+----
+[Added]   From Sectorfile: a file chooser is shown before loading runways, plus a button to switch sector file.
+[Added]   Type-to-filter and mouse-wheel scrolling in the dropdowns.
+[Added]   "Reduce Aurora refresh rate" alert (PAR and Comb).
+[Added]   LICENSE.txt and THIRD_PARTY_NOTICES.txt.
+[Changed] Sector files are never modified by the program; edits in sector mode last only for the session.
+
+v3.2
+----
+[Fixed]   From Sectorfile found no runways in some sector files.
+[Added]   Diagnostic file written when no runways are found.
+[Added]   Support for more sector file layouts and text encodings.
+
+v3.1
+----
+[Added]   APCH Settings > From Sectorfile: reads runways from Aurora sector files.
+[Added]   Min Base Alt field: the safety cursor stops rising at that altitude.
+[Added]   Mode C button (ASR only): altitude row in the label.
+[Added]   ASR range marks every mile with recommended altitude (REC ALT).
+[Added]   Alert sounds are now recorded inside the video files.
+[Changed] REC indicator moved to the top right.
+[Changed] Low-altitude alert triggers once per aircraft and re-arms when the aircraft climbs back.
+[Changed] No red dot or low-altitude sound in ASR mode.
+
+v3.0
+----
+[Added]   Faster update intervals.
+[Added]   ASR range scale up to 30 NM.
+[Added]   Safety cursor alert (red dot) and alert sounds.
+[Added]   Alert windows: "Aircraft out of range", "Reduce radar range", Status.
+[Added]   Larger WHI target dot; turns green on WHI Tgt Exchange.
+[Added]   Radar coverage drawn from the runway end with a touchdown zone marker.
+[Added]   Larger azimuth ticks; half-mile ticks at 5 NM scale.
+[Added]   Color Legend, # of Hist and Lead Dir windows; wind components; Altim toggle (hPa/inHg).
+[Added]   Record: two video files (real time and x2).
+[Added]   APCH Settings: edit runways from inside the program.
+[Added]   PAR labels with size letter only; Comb labels with callsign and wake.
+[Changed] Wx button crossed out (not functional).
+[Removed] Rain and Maint buttons.
+
+v2
+--
+[Added]   Aircraft labels: ground speed, distance to runway, vertical and horizontal deviation.
+[Added]   Decision height marker.
+
+v1
+--
+[Added]   Single Windows executable fed by Aurora.
+[Added]   GCA-2000 / PAR-2000 style display: elevation (top) and azimuth (bottom) with control panel on the right.
+[Added]   Runways file; customizable glideslope and decision height; safety cursor.
+[Added]   WHI display showing the nearest aircraft; ASR and Comb modes; wind and altimeter; fullscreen.
+[Added]   Diagnostic tool.
